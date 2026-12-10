@@ -42,10 +42,12 @@ ENV_KEYS = {
 # Generation Overview, Sub-Report-1), so the label alone is not trusted.
 CONTENT_MARKERS = {
     "station_generation": ["unit wise generation report"],
-    "hydro_outage": ["maintenance report", "outage report"],
     "thermal_nuclear_outage": ["maintenance report (coal, lignite and nuclear)"],
-    "other_outage": ["maintenance report", "outage report"],
 }
+# No genuine report 07 or 10A workbook has been inspected, so there is no
+# verified signature to distinguish these categories safely. Fail closed
+# until a real source workbook is inspected and a report-specific marker tested.
+UNVERIFIED_REPORT_KEYS = {"hydro_outage", "other_outage"}
 # Exact title of report 10, verified against the archived workbook. No other report may carry it.
 REPORT_10_TITLE = "maintenance report (coal, lignite and nuclear)"
 WRONG_REPORT_MARKERS = {"power generation overview": "All India / Regionwise Power Generation Overview (Sub-Report-1)"}
@@ -58,6 +60,12 @@ def _header_text(content: bytes, rows: int = 12) -> str:
 
 def _validate_content(content: bytes, report_key: str) -> None:
     """Raise ValueError if the workbook's title rows do not match the report label."""
+    if report_key in UNVERIFIED_REPORT_KEYS:
+        raise ValueError(
+            f"No verified workbook signature is configured for report '{report_key}'. "
+            "The hydro (07) and other-technology (10A) reports remain unavailable "
+            "until a genuine workbook is inspected and its title signature is tested."
+        )
     text = _header_text(content)
     for marker, name in WRONG_REPORT_MARKERS.items():
         if marker in text and report_key != "generation_overview":
