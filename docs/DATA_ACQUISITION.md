@@ -20,3 +20,7 @@ This build runtime had no outbound DNS/network access. The CEA PDF facts were av
 
 ## Coverage exclusions
 No region/state/plant/unit analysis, fuel subtype analysis, forced outage rate, outage duration, capacity factor or plant availability is asserted from the four-row annual table.
+
+## Current repository snapshot
+
+The repository includes mapped daily station/unit generation data dated 2026-12-07 in `data/processed/station_level.csv` and `data/processed/unit_level.csv`. `data/processed/outage_events.csv` is a derived outage-analysis subset, not a direct extract of the separate daily outage workbook. Raw workbook sheet exports remain unmapped. The NPP page resolved report 10A to the same URL and exact SHA-256 as report 07; no independent other-technology outage file is available in this snapshot. See `docs/DATA_VALIDATION.md`.
