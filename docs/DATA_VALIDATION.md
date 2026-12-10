@@ -9,6 +9,7 @@
 | `data/processed/station_level.csv` | Report date/station | Daily station generation and capacity fields | Mapped snapshot, report date 2026-12-07 |
 | `data/processed/unit_level.csv` | Report date/station/unit | Daily unit generation and outage fields | Mapped snapshot, report date 2026-12-07 |
 | `data/processed/outage_events.csv` | Report date/station or unit | Outage-analysis subset of mapped daily station/unit report | Derived subset, not raw outage workbook |
+| `data/live_raw/generation_overview_*.xls` | Region x fuel | CEA Sub-Report-1 overview (previously mislabelled `hydro_outage`) | Raw evidence; not outage data |
 | `data/live_raw/*.xls` | Original workbook | Downloaded source artefacts | Evidence; SHA-256 in register/log |
 | `data/live_extracts/**/*.csv` | Workbook sheet | Headerless/raw sheet export | Unmapped; not analytical facts |
 
@@ -16,7 +17,7 @@
 
 The annual baseline comes from CEA Annual Report 2024-25, Chapter 10, section 10.1. The daily station/unit snapshot is from the CEA/National Power Portal report dated 2026-12-07. Exact URLs, retrieval dates, hashes, limitations and paths are recorded in `data/raw/source_register.json` and `data/latest_update.json`.
 
-The NPP page resolved report 10A to the same URL and identical bytes as report 07 (same SHA-256 digest). The separate other-technology outage report is therefore missing, not inferred or copied. The downloader now rejects duplicate report URLs and duplicate workbook content.
+The NPP page links for report 07 (hydro outage) and report 10A (other-technology outage) both resolved to `dgr1-2026-12-07.xls` (same SHA-256). Inspecting the workbook shows it is the *All India / Regionwise Power Generation Overview* (Sub-Report-1), not an outage report, so it is archived as `generation_overview` and neither the hydro nor the other-technology outage report is available. They are missing, not inferred or copied. The downloader rejects duplicate report URLs and duplicate workbook content, and now also checks each workbook's title rows against the report label (`_validate_content` in `src/live_pipeline.py`) so a workbook cannot be archived under the wrong report name. The hydro/other title markers (`maintenance report` / `outage report`) are an assumption because no genuine hydro or 10A workbook has been inspected; a mismatch fails closed and is reported in `data/latest_update.json`.
 
 ## Validation rules and limitations
 
@@ -27,7 +28,7 @@ The NPP page resolved report 10A to the same URL and identical bytes as report 0
 - Blank dates, expected synchronization dates, coal stock, and remarks mean “not reported”; they are not zero.
 - `data/live_extracts` files are headerless worksheet dumps marked `raw_extract_unmapped`. Their row counts/columns are descriptive only.
 - Do not calculate outage duration, forced outage rate, availability, or capacity factor from raw extracts until source-specific fields and units are mapped and validated.
-- Verify report 10A independently before claiming other-technology outage coverage.
+- Obtain and inspect the real hydro (07) and other-technology (10A) outage workbooks before claiming hydro or other-technology outage coverage. `generation_overview` rows are region-by-fuel totals, not outages.
 
 ## Reproduce
 

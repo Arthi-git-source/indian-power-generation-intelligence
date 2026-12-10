@@ -31,7 +31,7 @@
     "limitations": "Snapshot is for report date 2026-12-07; fields are interpreted according to the source workbook. Validate all future schema/report changes before use."
   },
   {
-    "dataset": "CEA / National Power Portal daily hydro outage report (labelled report 07)",
+    "dataset": "CEA / National Power Portal daily All India / Regionwise Power Generation Overview (Sub-Report-1)",
     "publisher": "Central Electricity Authority / National Power Portal, Government of India",
     "url": "https://www.npp.gov.in/publishedReports",
     "report_date": "2026-12-07",
@@ -39,12 +39,28 @@
     "source_url": "https://npp.gov.in/public-reports/cea/daily/dgr/07-12-2026/dgr1-2026-12-07.xls",
     "sha256": "98198c624793a7c31b3a15247879caf3dc8e3a6cd6ea3afaf185c27b107c3117",
     "repository_files": [
-      "data/live_raw/hydro_outage_20261209_145056_98198c62.xls",
-      "data/live_extracts/hydro_outage/hydro_outage_20261209_145056_98198c62__sheet_1.csv"
+      "data/live_raw/generation_overview_20261209_145056_98198c62.xls",
+      "data/live_extracts/generation_overview/generation_overview_20261209_145056_98198c62__sheet_1.csv"
+    ],
+    "granularity": "Daily raw workbook sheet extract (region x fuel summary)",
+    "unit": "Report-defined",
+    "limitations": "Originally archived under the label 'hydro_outage' (portal report 07) and corrected after content inspection: this is the overview workbook, not an outage report. It is not evidence of hydro or other-technology outages. The extract is raw/unmapped and not a validated analytical table."
+  },
+  {
+    "dataset": "CEA / National Power Portal daily maintenance (outage) report - coal, lignite and nuclear (report 10)",
+    "publisher": "Central Electricity Authority / National Power Portal, Government of India",
+    "url": "https://www.npp.gov.in/publishedReports",
+    "report_date": "2026-12-07",
+    "retrieved_on": "2026-12-09",
+    "source_url": "https://npp.gov.in/public-reports/cea/daily/dgr/07-12-2026/dgr10-2026-12-07.xls",
+    "sha256": "277276301c1242702c7dd054e00b3cf5cad17aa8eb34ed67cc16add4342556d8",
+    "repository_files": [
+      "data/live_raw/thermal_nuclear_outage_20261209_145056_27727630.xls",
+      "data/live_extracts/thermal_nuclear_outage/thermal_nuclear_outage_20261209_145056_27727630__sheet_1.csv"
     ],
     "granularity": "Daily raw workbook sheet extract",
-    "unit": "Report-defined",
-    "limitations": "This portal URL was also assigned to the report 10A label by the current page parser; it is not evidence of the other-technology report. The extract is raw/unmapped and not a validated analytical outage table."
+    "unit": "Report-defined (MW)",
+    "limitations": "Raw/unmapped worksheet extract; not parsed into an analytical outage table. data/processed/outage_events.csv is derived from the station/unit generation report, not from this workbook."
   },
   {
     "dataset": "CEA daily generation report index",
