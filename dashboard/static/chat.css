@@ -66,3 +66,5 @@
 @media(max-width:760px){.nav-ai{margin-top:0}}
 
 .ai-llmnote{opacity:.65;font-size:.8em;margin:.4em 0 0}
+
+.ai-privacy{padding:10px 18px;font-size:12px;line-height:1.55;color:var(--text2);background:var(--card2);border-bottom:1px solid var(--line)}.ai-privacy strong{color:var(--text)}.ai-privacy a{color:var(--accent);text-decoration:underline}
