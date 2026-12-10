@@ -66,3 +66,28 @@ def test_matching_workbooks_are_accepted_and_cross_labels_rejected():
         _validate_content(thermal, "hydro_outage")  # report 10 must not be filed as another report
     with pytest.raises(ValueError):
         _validate_content(station, "thermal_nuclear_outage")
+
+
+
+def test_unverified_outage_reports_fail_closed_even_with_generic_titles():
+    import pytest
+    from live_pipeline import _validate_content
+    generic_maintenance = _workbook_bytes([
+        "DAILY MAINTENANCE REPORT",
+        "OUTAGE REPORT",
+        "07-12-2026",
+    ])
+    for label in ("hydro_outage", "other_outage"):
+        with pytest.raises(ValueError, match="No verified workbook signature"):
+            _validate_content(generic_maintenance, label)
+
+
+def test_unverified_outage_labels_are_not_accepted_by_cross_matching():
+    import pytest
+    from live_pipeline import _validate_content
+    thermal = _workbook_bytes([
+        "DAILY MAINTENANCE REPORT (COAL, LIGNITE AND NUCLEAR) 07-12-2026"
+    ])
+    for label in ("hydro_outage", "other_outage"):
+        with pytest.raises(ValueError):
+            _validate_content(thermal, label)
