@@ -101,6 +101,20 @@ def _discover_links(session: requests.Session) -> dict[str, str]:
 
     return found
 
+def _deduplicate_links(links: dict[str, str]) -> tuple[dict[str, str], list[dict[str, str]]]:
+    """Keep the first URL and fail closed when multiple report labels resolve to it."""
+    unique: dict[str, str] = {}
+    owner_by_url: dict[str, str] = {}
+    duplicates: list[dict[str, str]] = []
+    for report, url in links.items():
+        owner = owner_by_url.get(url)
+        if owner:
+            duplicates.append({"report": report, "duplicate_of": owner, "url": url})
+            continue
+        unique[report] = url
+        owner_by_url[url] = report
+    return unique, duplicates
+
 def _extract_workbook(path: Path, report_key: str, fetched_at: str) -> list[dict]:
     outputs = []
     xls = pd.ExcelFile(path)
@@ -116,11 +130,16 @@ def run(force: bool = False) -> dict:
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     EXTRACT_DIR.mkdir(parents=True, exist_ok=True)
     session = requests.Session(); session.headers.update({"User-Agent": "IndiaPowerGenerationIntelligence/1.0 (research project)"})
-    links = _discover_links(session)
+    discovered_links = _discover_links(session)
+    links, duplicate_links = _deduplicate_links(discovered_links)
     if not links:
         raise RuntimeError("Could not discover CEA Excel links. Check network access or set the CEA_*_XLS_URL environment variables. No data was fabricated.")
     timestamp = datetime.now(timezone.utc).isoformat()
-    records=[]; errors=[]
+    records=[]
+    errors = [{"report": item["report"], "url": item["url"],
+               "error": "Duplicate report URL; already assigned to " + item["duplicate_of"] + ". Skipped to prevent mislabelled duplicate data."}
+              for item in duplicate_links]
+    seen_digests: dict[str, str] = {}
     for key, url in links.items():
         try:
             r=session.get(url, timeout=90); r.raise_for_status()
@@ -128,6 +147,10 @@ def run(force: bool = False) -> dict:
             if len(content)<1000 or not (content[:2]==b'PK' or content[:8].startswith(b'\xd0\xcf\x11\xe0')):
                 raise ValueError("Response did not look like an Excel workbook; report link may have changed")
             digest=hashlib.sha256(content).hexdigest()
+            previous_report = seen_digests.get(digest)
+            if previous_report:
+                raise ValueError("Workbook content duplicates report '" + previous_report + "' (SHA-256 " + digest + "); skipped rather than archived under a different label.")
+            seen_digests[digest] = key
             suffix='.xlsx' if content[:2]==b'PK' else '.xls'
             dest=RAW_DIR/f"{key}_{datetime.now().strftime('%Y%m%d_%H%M%S')}_{digest[:8]}{suffix}"
             # Avoid duplicate downloads with identical content.
@@ -149,7 +172,7 @@ def run(force: bool = False) -> dict:
         history.append({"report":rec['report'],"status":rec['status'],"downloaded_at_utc":rec['downloaded_at_utc'],"sha256":rec['sha256'],"file":rec['file']})
     pd.DataFrame(history).to_csv(LOG,index=False)
     missing_reports = sorted(set(REPORTS) - set(links))
-    result={"source_page":SOURCE_PAGE,"checked_at_utc":timestamp,"reports":records,"missing_reports":missing_reports,"errors":errors,"note":"CSV files are raw sheet extracts; source-specific header mapping and metric validation must be completed before treating them as analytical facts. Missing report links are reported separately and do not stop available reports from downloading."}
+    result={"source_page":SOURCE_PAGE,"checked_at_utc":timestamp,"reports":records,"missing_reports":missing_reports,"duplicate_links":duplicate_links,"errors":errors,"note":"CSV files are raw sheet extracts; source-specific header mapping and metric validation must be completed before treating them as analytical facts. Missing report links are reported separately and do not stop available reports from downloading."}
     (ROOT/'data'/'latest_update.json').write_text(json.dumps(result,indent=2))
     return result
 
