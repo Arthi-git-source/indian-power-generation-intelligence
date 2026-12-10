@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 failed = passed = 0
-for mod in ("test_pipeline", "test_live_pipeline", "test_chatbot"):
+for mod in ("test_pipeline", "test_live_pipeline", "test_data_integrity", "test_chatbot"):
     m = importlib.import_module(mod)
     for name in sorted(n for n in dir(m) if n.startswith("test_")):
         try:

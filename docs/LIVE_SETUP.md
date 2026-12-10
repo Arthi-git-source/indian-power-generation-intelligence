@@ -56,7 +56,7 @@ If the CEA website changes its HTML or report links are rendered dynamically, se
 - `CEA_THERMAL_NUCLEAR_OUTAGE_XLS_URL`
 - `CEA_OTHER_OUTAGE_XLS_URL`
 
-The downloader validates that the response resembles an Excel workbook. Failed downloads are recorded; no synthetic fallback is generated.
+The downloader validates that the response resembles an Excel workbook and that its title rows match the report label (a workbook of the wrong report type is rejected and logged, not archived). Failed downloads are recorded; no synthetic fallback is generated.
 
 ## AI connection
 

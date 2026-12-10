@@ -14,7 +14,7 @@ st.caption('Official CEA/NPP source monitoring • Annual baseline + live report
 with st.sidebar:
     st.header('Data controls')
     st.caption('Live source: National Power Portal (CEA)')
-    if st.button('Check for latest official reports', type='primary', use_container_width=True):
+    if st.button('Check for latest official reports', type='primary', width='stretch'):
         with st.spinner('Checking CEA/NPP and downloading available Excel reports…'):
             try:
                 from live_pipeline import run as live_run
@@ -36,9 +36,9 @@ b.metric('Annual programme',f"{m['program_mu']:,.2f} MU")
 c.metric('Programme achievement',f"{m['achievement_pct']:.2f}%")
 e.metric('Thermal share',f"{m['thermal_share_pct']:.2f}%")
 left,right=st.columns(2)
-with left: st.subheader('Actual vs programme'); st.plotly_chart(px.bar(d,x='category',y=['program_mu','actual_mu'],barmode='group'),use_container_width=True)
-with right: st.subheader('Generation mix'); st.plotly_chart(px.pie(d,names='category',values='actual_mu',hole=.45),use_container_width=True)
-st.subheader('Annual source data'); st.dataframe(d,use_container_width=True,hide_index=True)
+with left: st.subheader('Actual vs programme'); st.plotly_chart(px.bar(d,x='category',y=['program_mu','actual_mu'],barmode='group'),width='stretch')
+with right: st.subheader('Generation mix'); st.plotly_chart(px.pie(d,names='category',values='actual_mu',hole=.45),width='stretch')
+st.subheader('Annual source data'); st.dataframe(d,width='stretch',hide_index=True)
 
 st.divider(); st.header('Live CEA/NPP report archive')
 latest=ROOT/'data/latest_update.json'
@@ -53,7 +53,7 @@ if info:
                 csv_path=ROOT/sheet['csv']
                 if csv_path.exists():
                     raw=pd.read_csv(csv_path,header=None,dtype=str)
-                    st.dataframe(raw.head(12),use_container_width=True,hide_index=True)
+                    st.dataframe(raw.head(12),width='stretch',hide_index=True)
     if info.get('errors'): st.warning(f"Some reports could not be downloaded: {info['errors']}")
     st.info(info.get('note',''))
 else:

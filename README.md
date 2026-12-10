@@ -39,12 +39,15 @@ Run `sql/schema.sql`, then import `data/processed/generation_clean.csv` using a 
 ## Dashboards
 `dashboard/app.py` is a working Streamlit dashboard. `powerbi/` contains a Power BI model guide and DAX measures; a PBIX cannot be generated in this Linux execution environment because Power BI Desktop is Windows-only and unavailable here.
 
-## Outages: important boundary
-The National Power Portal publishes daily outage reports and station/unit reports. Its XLS downloads are dynamically linked and could not be fetched by this runtime. No outage event rows are fabricated. See `docs/DATA_ACQUISITION.md` and `data/raw/source_register.json` for exact source portals and supported next steps.
+## Data provenance and outage coverage
+The repository contains an annual CEA baseline, a mapped daily station/unit generation snapshot (report date 2026-12-07), and a derived outage-analysis subset. Raw NPP worksheet exports are retained as unmapped evidence only. The NPP page links for reports 07 (hydro outage) and 10A (other-technology outage) both resolved to the same workbook, which is actually the All India / Regionwise Power Generation Overview (Sub-Report-1). It is archived as `generation_overview`; the hydro and other-technology outage reports are marked missing, not copied or inferred. `outage_events.csv` is not a direct extract of the daily outage workbook. See `docs/DATA_VALIDATION.md`, `docs/DATA_ACQUISITION.md`, and `data/raw/source_register.json`.
 
-## Data quality
-The ETL checks required fields, nulls, duplicates, numeric values and non-negative generation. It recomputes programme variance, achievement and category share. The CEA annual report notes that stations below 25 MW are not monitored in this reporting scope.
+## Data quality and attribution
+Annual ETL checks required fields, nulls, duplicate keys, numeric values and non-negative generation, then recomputes variance, achievement and category share. Daily station/unit data are separate grains and must not be mixed. Detailed lineage, limitations, validation rules and attribution are in `docs/DATA_VALIDATION.md`. CEA's cited annual reporting scope excludes stations below 25 MW.
 
 
 ## Live data and AI upgrade
 The project now includes a CEA/NPP report downloader and archive pipeline (`src/live_pipeline.py`), raw worksheet extracts, a live report section in Streamlit, and an optional AI analyst integration. Read `docs/LIVE_SETUP.md` before running it. Important: CEA reports are published daily, not as second-by-second live telemetry. Downloaded workbooks are preserved as raw source data; source-specific parsing and KPI validation remain a required next stage.
+
+## AI privacy
+The dashboard AI Assistant may send the current question and relevant verified result text to third-party AI Horde; unsupported-question planning may also send recent chat text. Do not enter personal or confidential information. See [`docs/AI_PRIVACY.md`](docs/AI_PRIVACY.md).
