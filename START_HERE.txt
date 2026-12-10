@@ -1,0 +1,78 @@
+INDIAN POWER INTELLIGENCE - DASHBOARD
+=====================================
+
+HOW TO RUN ON WINDOWS
+---------------------
+1. Unzip this folder anywhere (for example Desktop or Documents).
+2. Double-click  Start_Dashboard.bat
+3. Wait a moment. Your browser opens the dashboard at http://127.0.0.1:8050
+4. Keep the black window open while you use the dashboard.
+   Close it (or press Ctrl+C) to stop.
+
+The first run creates a private Python environment and installs a few small
+packages (Flask, pandas, requests, python-dotenv). This needs internet once. The
+dashboard itself works fully offline and uses no CDNs. Only the AI
+Assistant wording needs internet (to reach AI Horde).
+
+REQUIREMENT
+-----------
+Python 3.9 or newer (https://www.python.org/downloads/ - tick "Add python.exe
+to PATH" during setup).
+
+USING THE DASHBOARD
+-------------------
+* Left menu: Overview, Regional, Outages, Units, AI Assistant.
+* Filter bar (top): Region, Fuel, Sector and State. Filters apply to every page.
+* Click charts to filter: donut slices (fuel), region bars/cards (region),
+  state bars/rows (state), cause bars (outage cause).
+* Click any unit (table row, scatter dot, or ranked bar) to open its profile.
+* Tables: click a column header to sort, type to search, "Export CSV" to save.
+* Moon/sun button (bottom-left): switch dark / light theme.
+
+AI ASSISTANT (free - no API key, no signup)
+-------------------------------------------
+The "AI Assistant" menu item opens a chat where you ask questions in plain English
+(e.g. "Which region generated the most power?", then "Which stations contributed
+most?" and "What about its capacity?"). Follow-ups are understood from the
+conversation.
+
+How it works: your question is understood by the dashboard, the figures are
+calculated with Python/pandas from the CSV files in data\processed (station-level
+and unit-level data are never added together), and then AI Horde - a free,
+anonymous community AI service - words the verified result. The AI never does the
+arithmetic, and any wording that does not match the calculated figures is thrown
+away. If AI Horde is busy or offline you still get the calculated answer, with a
+small note. Nothing needs to be configured: no .env file, no key.
+
+Each answer has a "How this was calculated" section showing the queries used.
+If something is not in the data (prices, demand, solar/wind, history, a station
+that does not exist) it says so.
+
+Privacy: the question and the calculated result text (a few numbers and names) are
+sent to AI Horde's public service. The CSV files themselves are never uploaded.
+Do not type anything confidential into the chat.
+
+Optional overrides (advanced): copy .env.example to .env and edit AI_HORDE_* lines.
+
+TROUBLESHOOTING THE AI ASSISTANT
+--------------------------------
+Can't see "AI Assistant" in the left menu?  You are probably looking at an old copy:
+  - Close the old black window, unzip THIS version into a NEW folder, run its Start_Dashboard.bat.
+  - Press Ctrl+F5 in the browser to reload without cache.
+  - Open http://127.0.0.1:8050 (not dashboard\app.py, the old Streamlit page).
+Note under an answer "AI Horde wording unavailable"?  That is normal when the free
+community workers are busy (HTTP 503) or slow. The figures shown are still
+calculated from the data. Try again in a minute.
+
+CHANGING THE PORT
+-----------------
+If port 8050 is busy, open Command Prompt in this folder and run:
+    set PORT=8060
+    Start_Dashboard.bat
+
+DATA
+----
+The dashboard reads the project's existing files in data\processed\ :
+  station_level.csv, unit_level.csv, outage_events.csv, generation_clean.csv
+Replace those files (same columns) and restart to show new data.
+The original Streamlit page is still available as dashboard\app.py.

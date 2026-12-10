@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indian Power Intelligence · Generation Analytics</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C8CFF'/%3E%3Cpath d='M17.5 5 8 18h7l-1.5 9L24 13h-7z' fill='white'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('ipi-theme');if(t)document.documentElement.dataset.theme=t;else if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light';}catch(e){}</script>
+<link rel="stylesheet" href="/static/styles.css?v=3">
+<link rel="stylesheet" href="/static/chat.css?v=4">
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand">
+      <div class="brand-mark"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+      <div class="brand-text"><b>Indian Power</b><span>Intelligence</span></div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <nav class="nav nav-ai"><a href="#/assistant" id="aiNav" data-page="assistant" data-ai="1"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 1.9 1.9.8-1.9.8L19 20.4l-.8-1.9-1.9-.8 1.9-.8z"/></svg><span>AI Assistant</span></a></nav>
+    <div class="side-foot">
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle theme"><span class="ic-dark"></span><span class="ic-light"></span><em>Switch theme</em></button>
+      <div class="prov" id="prov"></div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <div class="top-title"><h1 id="pgTitle">Overview</h1><p id="pgSub"></p></div>
+      <div class="top-right"><span class="pill-live"><i></i><span id="reportPill">Loading…</span></span></div>
+    </header>
+    <section class="filters" id="filters"></section>
+    <div id="page" class="page"></div>
+  </main>
+</div>
+<div id="tip" class="tip" role="tooltip"></div>
+<div id="drawerBg" class="drawer-bg"></div>
+<aside id="drawer" class="drawer" aria-hidden="true"></aside>
+<div id="toast" class="toast"></div>
+<script src="/static/charts.js?v=3"></script>
+<script src="/static/app.js?v=3"></script>
+<script src="/static/chat.js?v=4"></script>
+</body>
+</html>

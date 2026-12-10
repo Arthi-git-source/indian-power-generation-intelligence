@@ -1,0 +1,77 @@
+{
+  "source_page": "https://npp.gov.in/publishedReports",
+  "checked_at_utc": "2026-12-09T09:20:49.551049+00:00",
+  "reports": [
+    {
+      "report": "station_generation",
+      "status": "downloaded",
+      "source_url": "https://npp.gov.in/public-reports/cea/daily/dgr/07-12-2026/dgr2-2026-12-07.xls",
+      "downloaded_at_utc": "2026-12-09T09:20:49.551049+00:00",
+      "sha256": "c95b1da1d7f2f7b8ba74cb23e922a2394f7254ce9e77cdd0ed3c417f820e72f9",
+      "file": "data\\live_raw\\station_generation_20261209_145054_c95b1da1.xls",
+      "sheets": [
+        {
+          "sheet": "OPM1_2",
+          "rows": 1505,
+          "columns": 18,
+          "csv": "data\\live_extracts\\station_generation\\station_generation_20261209_145054_c95b1da1__sheet_1.csv",
+          "status": "raw_extract_unmapped"
+        }
+      ]
+    },
+    {
+      "report": "hydro_outage",
+      "status": "downloaded",
+      "source_url": "https://npp.gov.in/public-reports/cea/daily/dgr/07-12-2026/dgr1-2026-12-07.xls",
+      "downloaded_at_utc": "2026-12-09T09:20:49.551049+00:00",
+      "sha256": "98198c624793a7c31b3a15247879caf3dc8e3a6cd6ea3afaf185c27b107c3117",
+      "file": "data\\live_raw\\hydro_outage_20261209_145056_98198c62.xls",
+      "sheets": [
+        {
+          "sheet": "DGRReport1JRXML",
+          "rows": 45,
+          "columns": 17,
+          "csv": "data\\live_extracts\\hydro_outage\\hydro_outage_20261209_145056_98198c62__sheet_1.csv",
+          "status": "raw_extract_unmapped"
+        }
+      ]
+    },
+    {
+      "report": "thermal_nuclear_outage",
+      "status": "downloaded",
+      "source_url": "https://npp.gov.in/public-reports/cea/daily/dgr/07-12-2026/dgr10-2026-12-07.xls",
+      "downloaded_at_utc": "2026-12-09T09:20:49.551049+00:00",
+      "sha256": "277276301c1242702c7dd054e00b3cf5cad17aa8eb34ed67cc16add4342556d8",
+      "file": "data\\live_raw\\thermal_nuclear_outage_20261209_145056_27727630.xls",
+      "sheets": [
+        {
+          "sheet": "dailyOutage_Report",
+          "rows": 162,
+          "columns": 12,
+          "csv": "data\\live_extracts\\thermal_nuclear_outage\\thermal_nuclear_outage_20261209_145056_27727630__sheet_1.csv",
+          "status": "raw_extract_unmapped"
+        }
+      ]
+    },
+    {
+      "report": "other_outage",
+      "status": "downloaded",
+      "source_url": "https://npp.gov.in/public-reports/cea/daily/dgr/07-12-2026/dgr1-2026-12-07.xls",
+      "downloaded_at_utc": "2026-12-09T09:20:49.551049+00:00",
+      "sha256": "98198c624793a7c31b3a15247879caf3dc8e3a6cd6ea3afaf185c27b107c3117",
+      "file": "data\\live_raw\\other_outage_20261209_145057_98198c62.xls",
+      "sheets": [
+        {
+          "sheet": "DGRReport1JRXML",
+          "rows": 45,
+          "columns": 17,
+          "csv": "data\\live_extracts\\other_outage\\other_outage_20261209_145057_98198c62__sheet_1.csv",
+          "status": "raw_extract_unmapped"
+        }
+      ]
+    }
+  ],
+  "missing_reports": [],
+  "errors": [],
+  "note": "CSV files are raw sheet extracts; source-specific header mapping and metric validation must be completed before treating them as analytical facts. Missing report links are reported separately and do not stop available reports from downloading."
+}

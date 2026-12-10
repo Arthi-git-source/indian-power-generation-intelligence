@@ -1,0 +1,6 @@
+Actual Generation (MU) = SUM(Generation[actual_mu])
+Programme Generation (MU) = SUM(Generation[program_mu])
+Variance (MU) = [Actual Generation (MU)] - [Programme Generation (MU)]
+Achievement % = DIVIDE([Actual Generation (MU)], [Programme Generation (MU)])
+Generation Share % = DIVIDE([Actual Generation (MU)], CALCULATE([Actual Generation (MU)], ALL(Generation[category])))
+Thermal Share % = DIVIDE(CALCULATE([Actual Generation (MU)], Generation[category] = "Thermal"), [Actual Generation (MU)])

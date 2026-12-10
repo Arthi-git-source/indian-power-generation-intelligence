@@ -1,0 +1,5 @@
+report,status,downloaded_at_utc,sha256,file
+station_generation,downloaded,2026-12-09T09:20:49.551049+00:00,c95b1da1d7f2f7b8ba74cb23e922a2394f7254ce9e77cdd0ed3c417f820e72f9,data\live_raw\station_generation_20261209_145054_c95b1da1.xls
+hydro_outage,downloaded,2026-12-09T09:20:49.551049+00:00,98198c624793a7c31b3a15247879caf3dc8e3a6cd6ea3afaf185c27b107c3117,data\live_raw\hydro_outage_20261209_145056_98198c62.xls
+thermal_nuclear_outage,downloaded,2026-12-09T09:20:49.551049+00:00,277276301c1242702c7dd054e00b3cf5cad17aa8eb34ed67cc16add4342556d8,data\live_raw\thermal_nuclear_outage_20261209_145056_27727630.xls
+other_outage,downloaded,2026-12-09T09:20:49.551049+00:00,98198c624793a7c31b3a15247879caf3dc8e3a6cd6ea3afaf185c27b107c3117,data\live_raw\other_outage_20261209_145057_98198c62.xls

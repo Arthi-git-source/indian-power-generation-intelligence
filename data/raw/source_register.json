@@ -1,0 +1,42 @@
+[
+  {
+    "dataset": "CEA Annual Report 2024-25, Chapter 10, section 10.1",
+    "publisher": "Central Electricity Authority, Ministry of Power, Government of India",
+    "url": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/aa886d60-b706-4672-b113-fb9d0bfe859a#page=141",
+    "coverage": "FY 2024-25, national annual conventional generation categories (thermal, nuclear, hydro) plus Bhutan import",
+    "granularity": "Annual, category-level",
+    "unit": "MU (million units)",
+    "retrieved_on": "2026-12-08",
+    "limitations": "Not station-level or region/state-level. CEA notes stations below 25 MW are not monitored in the cited annual report. Bhutan import is not domestic plant generation."
+  },
+  {
+    "dataset": "National Power Portal published reports",
+    "publisher": "National Power Portal / CEA",
+    "url": "https://www.npp.gov.in/publishedReports",
+    "coverage": "Daily generation reports; unit-wise generation; daily outage reports; monthly region/state/station detail",
+    "granularity": "Daily / monthly; station and unit level depending on report",
+    "unit": "MW / MU as defined in report",
+    "retrieved_on": "2026-12-08",
+    "limitations": "Live downloadable XLS links are dynamically served; direct retrieval was not possible from this execution environment. ETL includes an optional downloader workflow; no outage rows are fabricated."
+  },
+  {
+    "dataset": "CEA daily generation reports",
+    "publisher": "Central Electricity Authority",
+    "url": "https://cea.nic.in/reports/external/daily-generation?lang=en",
+    "coverage": "Daily national, region, state, station and unit generation; daily outage reports",
+    "granularity": "Daily",
+    "unit": "Report-specific",
+    "retrieved_on": "2026-12-08",
+    "limitations": "Dynamic report page; use source portal for current XLS exports."
+  },
+  {
+    "dataset": "OGD India Power Generation catalog",
+    "publisher": "Ministry of Power / CEA",
+    "url": "https://data.gov.in/catalog/power-generation",
+    "coverage": "Station-wise monthly generation, location, sector, category, fuel, utility, station, installed capacity, programmed and actual generation",
+    "granularity": "Monthly / station",
+    "unit": "As specified in each monthly CSV",
+    "retrieved_on": "2026-12-08",
+    "limitations": "Catalog lists monthly resources; this package does not claim full historical resource coverage."
+  }
+]

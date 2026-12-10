@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+
+# Local environments and secrets
+venv/
+env/
+.env.*
+!.env.example
+
+# Python and test files
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

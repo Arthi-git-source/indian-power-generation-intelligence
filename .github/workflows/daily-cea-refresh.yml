@@ -1,0 +1,24 @@
+name: Daily CEA data check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 2 * * *' # 08:00 IST daily
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Fetch official CEA reports
+        run: python src/live_pipeline.py
+      - name: Commit new source snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/live_raw data/live_extracts data/update_log.csv data/latest_update.json
+          git diff --cached --quiet || (git commit -m "chore(data): refresh official CEA reports" && git push)

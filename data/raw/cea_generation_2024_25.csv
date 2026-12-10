@@ -1,0 +1,5 @@
+financial_year,category,program_mu,actual_mu,shortfall_mu,pct_of_program,growth_pct
+2024-25,Thermal,1444943.0,1363890.0,-81053.2,94.39,2.81
+2024-25,Nuclear,55348.0,56680.83,1332.83,102.41,18.24
+2024-25,Hydro,147709.0,148634.0,924.98,100.63,10.88
+2024-25,Bhutan Import,8000.0,5484.18,-2515.82,68.55,16.29
