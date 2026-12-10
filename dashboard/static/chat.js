@@ -61,7 +61,7 @@
       <p>Ask questions about regions, states, stations, generation, capacity, outages and performance in plain English. Figures are calculated live from the CEA report data; AI Horde only words the result.</p></div>
       <div class="top-right"><span class="pill-live"><i></i><span id="aiPill">Checking AI…</span></span></div></header>
     <div class="ai-shell">
-      <div class="ai-banner" id="aiBanner"></div>
+      <div class="ai-privacy" role="note"><strong>Privacy notice:</strong> Your question and relevant verified results may be sent to the external AI Horde service to phrase answers. For some unsupported questions, recent chat text may also be sent to help plan a data query. Do not enter personal or confidential information. AI Horde controls its own logging and retention. <a href="https://github.com/Arthi-git-source/indian-power-generation-intelligence/blob/main/docs/AI_PRIVACY.md" target="_blank" rel="noopener noreferrer">Details</a>.</div><div class="ai-banner" id="aiBanner"></div>
       <div class="ai-log" id="aiLog"></div>
       <div class="ai-bar">
         <div class="ai-row"><textarea class="ai-in" id="aiIn" rows="1" maxlength="2000" placeholder="Ask about the power data…  (Enter to send, Shift+Enter for a new line)"></textarea>
