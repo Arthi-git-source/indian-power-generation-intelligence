@@ -3,40 +3,67 @@
     "dataset": "CEA Annual Report 2024-25, Chapter 10, section 10.1",
     "publisher": "Central Electricity Authority, Ministry of Power, Government of India",
     "url": "https://www.cea.nic.in/api/dashboardReports/view-pdf/en/aa886d60-b706-4672-b113-fb9d0bfe859a#page=141",
-    "coverage": "FY 2024-25, national annual conventional generation categories (thermal, nuclear, hydro) plus Bhutan import",
+    "coverage": "FY 2024-25, national annual category totals: Thermal, Nuclear, Hydro, Bhutan Import",
     "granularity": "Annual, category-level",
     "unit": "MU (million units)",
     "retrieved_on": "2026-12-08",
-    "limitations": "Not station-level or region/state-level. CEA notes stations below 25 MW are not monitored in the cited annual report. Bhutan import is not domestic plant generation."
+    "repository_files": [
+      "data/raw/cea_generation_2024_25.csv",
+      "data/processed/generation_clean.csv"
+    ],
+    "limitations": "Not station, state or region-level. Bhutan import is not domestic plant generation. CEA's cited reporting scope excludes stations below 25 MW."
   },
   {
-    "dataset": "National Power Portal published reports",
-    "publisher": "National Power Portal / CEA",
+    "dataset": "CEA / National Power Portal daily station and unit generation report",
+    "publisher": "Central Electricity Authority / National Power Portal, Government of India",
     "url": "https://www.npp.gov.in/publishedReports",
-    "coverage": "Daily generation reports; unit-wise generation; daily outage reports; monthly region/state/station detail",
-    "granularity": "Daily / monthly; station and unit level depending on report",
-    "unit": "MW / MU as defined in report",
-    "retrieved_on": "2026-12-08",
-    "limitations": "Live downloadable XLS links are dynamically served; direct retrieval was not possible from this execution environment. ETL includes an optional downloader workflow; no outage rows are fabricated."
+    "report_date": "2026-12-07",
+    "retrieved_on": "2026-12-09",
+    "source_url": "https://npp.gov.in/public-reports/cea/daily/dgr/07-12-2026/dgr2-2026-12-07.xls",
+    "sha256": "c95b1da1d7f2f7b8ba74cb23e922a2394f7254ce9e77cdd0ed3c417f820e72f9",
+    "repository_files": [
+      "data/live_raw/station_generation_20261209_145054_c95b1da1.xls",
+      "data/processed/station_level.csv",
+      "data/processed/unit_level.csv"
+    ],
+    "granularity": "Daily, station and unit records",
+    "unit": "Report-defined MW and MU",
+    "limitations": "Snapshot is for report date 2026-12-07; fields are interpreted according to the source workbook. Validate all future schema/report changes before use."
   },
   {
-    "dataset": "CEA daily generation reports",
+    "dataset": "CEA / National Power Portal daily hydro outage report (labelled report 07)",
+    "publisher": "Central Electricity Authority / National Power Portal, Government of India",
+    "url": "https://www.npp.gov.in/publishedReports",
+    "report_date": "2026-12-07",
+    "retrieved_on": "2026-12-09",
+    "source_url": "https://npp.gov.in/public-reports/cea/daily/dgr/07-12-2026/dgr1-2026-12-07.xls",
+    "sha256": "98198c624793a7c31b3a15247879caf3dc8e3a6cd6ea3afaf185c27b107c3117",
+    "repository_files": [
+      "data/live_raw/hydro_outage_20261209_145056_98198c62.xls",
+      "data/live_extracts/hydro_outage/hydro_outage_20261209_145056_98198c62__sheet_1.csv"
+    ],
+    "granularity": "Daily raw workbook sheet extract",
+    "unit": "Report-defined",
+    "limitations": "This portal URL was also assigned to the report 10A label by the current page parser; it is not evidence of the other-technology report. The extract is raw/unmapped and not a validated analytical outage table."
+  },
+  {
+    "dataset": "CEA daily generation report index",
     "publisher": "Central Electricity Authority",
     "url": "https://cea.nic.in/reports/external/daily-generation?lang=en",
-    "coverage": "Daily national, region, state, station and unit generation; daily outage reports",
-    "granularity": "Daily",
+    "coverage": "Index for daily generation and related reports",
+    "granularity": "Daily reports",
     "unit": "Report-specific",
     "retrieved_on": "2026-12-08",
-    "limitations": "Dynamic report page; use source portal for current XLS exports."
+    "limitations": "Index/portal reference only; no separate source snapshot is claimed here."
   },
   {
     "dataset": "OGD India Power Generation catalog",
     "publisher": "Ministry of Power / CEA",
     "url": "https://data.gov.in/catalog/power-generation",
-    "coverage": "Station-wise monthly generation, location, sector, category, fuel, utility, station, installed capacity, programmed and actual generation",
+    "coverage": "Catalog of monthly station-wise generation resources",
     "granularity": "Monthly / station",
-    "unit": "As specified in each monthly CSV",
+    "unit": "As specified by each resource",
     "retrieved_on": "2026-12-08",
-    "limitations": "Catalog lists monthly resources; this package does not claim full historical resource coverage."
+    "limitations": "Catalog reference only; project does not claim complete historical resource coverage."
   }
 ]
