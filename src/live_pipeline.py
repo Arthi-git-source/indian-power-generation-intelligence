@@ -4,7 +4,7 @@ No synthetic rows are created. Raw workbooks are preserved; extracted CSVs are
 labelled as raw sheet extracts until a source-specific parser is validated.
 """
 from __future__ import annotations
-import hashlib, json, os, re, sys
+import hashlib, io, json, os, re, sys
 from importlib import import_module
 from datetime import datetime, timezone
 from pathlib import Path
@@ -36,6 +36,38 @@ ENV_KEYS = {
     "thermal_nuclear_outage": "CEA_THERMAL_NUCLEAR_OUTAGE_XLS_URL",
     "other_outage": "CEA_OTHER_OUTAGE_XLS_URL",
 }
+
+# Text that must appear in the title rows of each workbook. The portal has been seen
+# resolving several report labels to the same file (the All India / Regionwise
+# Generation Overview, Sub-Report-1), so the label alone is not trusted.
+CONTENT_MARKERS = {
+    "station_generation": ["unit wise generation report"],
+    "hydro_outage": ["maintenance report", "outage report"],
+    "thermal_nuclear_outage": ["maintenance report (coal, lignite and nuclear)"],
+    "other_outage": ["maintenance report", "outage report"],
+}
+# Exact title of report 10, verified against the archived workbook. No other report may carry it.
+REPORT_10_TITLE = "maintenance report (coal, lignite and nuclear)"
+WRONG_REPORT_MARKERS = {"power generation overview": "All India / Regionwise Power Generation Overview (Sub-Report-1)"}
+
+
+def _header_text(content: bytes, rows: int = 12) -> str:
+    frame = pd.read_excel(io.BytesIO(content), sheet_name=0, header=None, dtype=object, nrows=rows)
+    return _normalise_text(" ".join(str(v) for v in frame.to_numpy().ravel() if pd.notna(v)))
+
+
+def _validate_content(content: bytes, report_key: str) -> None:
+    """Raise ValueError if the workbook's title rows do not match the report label."""
+    text = _header_text(content)
+    for marker, name in WRONG_REPORT_MARKERS.items():
+        if marker in text and report_key != "generation_overview":
+            raise ValueError(f"Workbook is the {name}, not report '{report_key}'; skipped rather than archived under the wrong label.")
+    if report_key != "thermal_nuclear_outage" and REPORT_10_TITLE in text:
+        raise ValueError(f"Workbook is the coal/lignite/nuclear maintenance report, not report '{report_key}'; skipped.")
+    expected = CONTENT_MARKERS.get(report_key)
+    if expected and not any(marker in text for marker in expected):
+        raise ValueError(f"Workbook title rows do not match report '{report_key}' (expected one of {expected}); skipped.")
+
 
 def _normalise_text(value: str) -> str:
     return re.sub(r"\s+", " ", value or "").strip().lower()
@@ -146,6 +178,7 @@ def run(force: bool = False) -> dict:
             content=r.content
             if len(content)<1000 or not (content[:2]==b'PK' or content[:8].startswith(b'\xd0\xcf\x11\xe0')):
                 raise ValueError("Response did not look like an Excel workbook; report link may have changed")
+            _validate_content(content, key)
             digest=hashlib.sha256(content).hexdigest()
             previous_report = seen_digests.get(digest)
             if previous_report:
@@ -171,7 +204,8 @@ def run(force: bool = False) -> dict:
     for rec in records:
         history.append({"report":rec['report'],"status":rec['status'],"downloaded_at_utc":rec['downloaded_at_utc'],"sha256":rec['sha256'],"file":rec['file']})
     pd.DataFrame(history).to_csv(LOG,index=False)
-    missing_reports = sorted(set(REPORTS) - set(links))
+    # Anything not archived (link not found, duplicate link, wrong content, download error) is missing.
+    missing_reports = sorted(set(REPORTS) - {rec['report'] for rec in records})
     result={"source_page":SOURCE_PAGE,"checked_at_utc":timestamp,"reports":records,"missing_reports":missing_reports,"duplicate_links":duplicate_links,"errors":errors,"note":"CSV files are raw sheet extracts; source-specific header mapping and metric validation must be completed before treating them as analytical facts. Missing report links are reported separately and do not stop available reports from downloading."}
     (ROOT/'data'/'latest_update.json').write_text(json.dumps(result,indent=2))
     return result

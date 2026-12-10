@@ -30,3 +30,39 @@ def test_duplicate_report_url_is_not_downloaded_twice():
         "duplicate_of": "hydro_outage",
         "url": "https://example.test/hydro.xls",
     }]
+
+
+def _workbook_bytes(title_rows):
+    """Build a small in-memory .xlsx whose first rows carry the given title text."""
+    import io
+    import openpyxl
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    for row in title_rows:
+        ws.append([row])
+    buf = io.BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
+
+
+def test_overview_workbook_is_rejected_under_outage_labels():
+    import pytest
+    from live_pipeline import _validate_content
+    overview = _workbook_bytes(["CENTRAL ELECTRICITY AUTHORITY",
+                                "All India / Regionwise Power Generation Overview 07-Dec-2026", "Sub-Report-1"])
+    for label in ("hydro_outage", "other_outage", "thermal_nuclear_outage", "station_generation"):
+        with pytest.raises(ValueError):
+            _validate_content(overview, label)
+
+
+def test_matching_workbooks_are_accepted_and_cross_labels_rejected():
+    import pytest
+    from live_pipeline import _validate_content
+    thermal = _workbook_bytes(["DAILY MAINTENANCE REPORT (COAL, LIGNITE AND NUCLEAR)  07-12-2026"])
+    station = _workbook_bytes(["REGION WISE, STATE WISE, STATION WISE, UNIT WISE GENERATION REPORT FOR 07/12/2026"])
+    _validate_content(thermal, "thermal_nuclear_outage")
+    _validate_content(station, "station_generation")
+    with pytest.raises(ValueError):
+        _validate_content(thermal, "hydro_outage")  # report 10 must not be filed as another report
+    with pytest.raises(ValueError):
+        _validate_content(station, "thermal_nuclear_outage")

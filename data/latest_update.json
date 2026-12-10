@@ -20,21 +20,22 @@
       ]
     },
     {
-      "report": "hydro_outage",
+      "report": "generation_overview",
       "status": "downloaded",
       "source_url": "https://npp.gov.in/public-reports/cea/daily/dgr/07-12-2026/dgr1-2026-12-07.xls",
       "downloaded_at_utc": "2026-12-09T09:20:49.551049+00:00",
       "sha256": "98198c624793a7c31b3a15247879caf3dc8e3a6cd6ea3afaf185c27b107c3117",
-      "file": "data/live_raw/hydro_outage_20261209_145056_98198c62.xls",
+      "file": "data/live_raw/generation_overview_20261209_145056_98198c62.xls",
       "sheets": [
         {
           "sheet": "DGRReport1JRXML",
           "rows": 45,
           "columns": 17,
-          "csv": "data/live_extracts/hydro_outage/hydro_outage_20261209_145056_98198c62__sheet_1.csv",
+          "csv": "data/live_extracts/generation_overview/generation_overview_20261209_145056_98198c62__sheet_1.csv",
           "status": "raw_extract_unmapped"
         }
-      ]
+      ],
+      "label_correction": "Originally archived under label 'hydro_outage' (portal report 07). Content inspection shows this workbook is the All India / Regionwise Power Generation Overview (Sub-Report-1), not an outage report."
     },
     {
       "report": "thermal_nuclear_outage",
@@ -55,6 +56,7 @@
     }
   ],
   "missing_reports": [
+    "hydro_outage",
     "other_outage"
   ],
   "duplicate_links": [
@@ -66,10 +68,15 @@
   ],
   "errors": [
     {
+      "report": "hydro_outage",
+      "url": "https://npp.gov.in/public-reports/cea/daily/dgr/07-12-2026/dgr1-2026-12-07.xls",
+      "error": "Portal link resolves to the Power Generation Overview workbook (Sub-Report-1), not a hydro outage report. The real hydro outage workbook has not been obtained."
+    },
+    {
       "report": "other_outage",
       "url": "https://npp.gov.in/public-reports/cea/daily/dgr/07-12-2026/dgr1-2026-12-07.xls",
-      "error": "Duplicate report URL/content; skipped to prevent mislabelled duplicate data."
+      "error": "Portal link resolves to the same overview workbook (identical SHA-256); the other-technology outage report has not been obtained."
     }
   ],
-  "note": "The committed live extract CSVs are raw worksheet dumps, not normalized analytical fact tables. The processed station_level.csv and unit_level.csv are separately mapped from the 2026-12-07 station/unit generation workbook. The processed outage_events.csv is derived from station/unit rows selected for outage analysis, not the daily outage workbook; see docs/DATA_VALIDATION.md. Report 10A currently resolves to the same URL as report 07, so the other-technology outage dataset is missing and is not fabricated."
+  "note": "The committed live extract CSVs are raw worksheet dumps, not normalized analytical fact tables. The processed station_level.csv and unit_level.csv are separately mapped from the 2026-12-07 station/unit generation workbook. The processed outage_events.csv is derived from station/unit rows selected for outage analysis, not the daily outage workbook; see docs/DATA_VALIDATION.md. The dgr1 workbook previously labelled hydro_outage is the Power Generation Overview (Sub-Report-1) and is now archived as generation_overview. The hydro outage (07) and other-technology outage (10A) reports are missing and are not fabricated."
 }
