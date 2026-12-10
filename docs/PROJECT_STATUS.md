@@ -1,19 +1,22 @@
-# Project status (updated)
+# Project status (repository snapshot)
 
-## Implemented in this package
-- Audited FY 2024–25 national annual generation baseline (four categories).
-- Python annual-data validation and analytical metrics.
-- MySQL schema and SQL analysis query pack.
-- Streamlit dashboard with separate annual baseline and live-report section.
-- CEA/NPP live report discovery/download/archive pipeline for station/unit generation and outage report families.
-- SHA-256 source file hashes, timestamped update log, raw worksheet CSV extracts, and visible source provenance.
-- Data-grounded AI Assistant: Python/pandas calculates every figure; AI Horde (free, anonymous) words the result. No API key required.
-- Windows Task Scheduler instructions and tests.
+## Implemented
+- CEA FY 2024-25 national annual generation baseline and validation ETL.
+- Mapped CEA/NPP daily station and unit generation snapshot dated 2026-12-07.
+- Derived outage-analysis subset with station/unit grain caveats documented.
+- CEA/NPP workbook downloader with duplicate URL and SHA-256 content rejection.
+- Raw workbook archive, source register, retrieval log and latest update metadata.
+- Flask dashboard and data-grounded AI Assistant.
+- Visible AI Horde privacy notice in chat and detailed data-handling notice.
+- Pinned direct Python dependencies and GitHub Actions dependency-audit step.
+- GitHub Actions refresh job scoped to contents write permission.
 
-## Not yet complete / do not overclaim
-- Live downloads have not been executed from this build environment because outbound DNS/network access is unavailable.
-- CEA Excel report links may change; the downloader supports exact official URL overrides.
-- Raw sheet extracts are not yet normalized into validated station/day/unit/outage fact tables.
-- Outage KPIs, capacity factor and forced outage rate must wait for source-specific mapping and validation.
-- AI is not yet grounded on parsed plant-level records until that mapping stage is complete.
-- A Power BI PBIX cannot be authored/tested in this Linux environment; follow the guide after the normalized model exists.
+## Known limitations
+- NPP report 10A currently resolves to the same URL and identical workbook content as report 07. The duplicate-labelled file was removed; a separate other-technology outage workbook is not available in this snapshot.
+- `data/live_extracts` are raw unmapped worksheet dumps, not normalized analytical facts.
+- `outage_events.csv` is a derived subset from mapped station/unit daily data, not a direct extraction of the dedicated outage workbook.
+- Do not infer outage duration, forced outage rate, availability or capacity factor until source-specific semantics and validation are implemented.
+- AI Horde is a third-party service; see `docs/AI_PRIVACY.md`.
+
+## Validation
+Run `python -m pytest -q`, `python -m pip install pip-audit && pip-audit --strict`, and inspect `docs/DATA_VALIDATION.md` before refreshing or extending processed datasets. Vulnerability results must be read from the actual workflow run; no clean scan is claimed until it completes.
