@@ -4,3 +4,5 @@ generation_overview,downloaded,2026-12-09T09:20:49.551049+00:00,98198c624793a7c3
 hydro_outage,missing_wrong_report_at_link,2026-12-09T09:20:49.551049+00:00,,,Portal link for report 07 resolved to the overview workbook (see generation_overview); real hydro outage workbook not obtained
 thermal_nuclear_outage,downloaded,2026-12-09T09:20:49.551049+00:00,277276301c1242702c7dd054e00b3cf5cad17aa8eb34ed67cc16add4342556d8,data/live_raw/thermal_nuclear_outage_20261209_145056_27727630.xls,Unique source workbook
 other_outage,skipped_duplicate,2026-12-09T09:20:49.551049+00:00,98198c624793a7c31b3a15247879caf3dc8e3a6cd6ea3afaf185c27b107c3117,,Report 10A was incorrectly resolved to the same URL and identical content as report 07; no separate other-technology snapshot exists
+station_generation,downloaded,2026-12-11T18:36:50.226881+00:00,55c4c1596ea325d34bd07e05b0e8c56c28c7b96aee1c9c07527efcaac15b77f5,data/live_raw/station_generation_20261211_183650_55c4c159.xls,
+thermal_nuclear_outage,downloaded,2026-12-11T18:36:50.226881+00:00,42c0ba225dcea92780023957f56ccee5ea0368ea8feb8e8e136046f1a5918260,data/live_raw/thermal_nuclear_outage_20261211_183651_42c0ba22.xls,

@@ -1,55 +1,37 @@
 {
   "source_page": "https://npp.gov.in/publishedReports",
-  "checked_at_utc": "2026-12-09T09:20:49.551049+00:00",
+  "checked_at_utc": "2026-12-11T18:36:50.226881+00:00",
   "reports": [
     {
       "report": "station_generation",
       "status": "downloaded",
-      "source_url": "https://npp.gov.in/public-reports/cea/daily/dgr/07-12-2026/dgr2-2026-12-07.xls",
-      "downloaded_at_utc": "2026-12-09T09:20:49.551049+00:00",
-      "sha256": "c95b1da1d7f2f7b8ba74cb23e922a2394f7254ce9e77cdd0ed3c417f820e72f9",
-      "file": "data/live_raw/station_generation_20261209_145054_c95b1da1.xls",
+      "source_url": "https://npp.gov.in/public-reports/cea/daily/dgr/10-12-2026/dgr2-2026-12-10.xls",
+      "downloaded_at_utc": "2026-12-11T18:36:50.226881+00:00",
+      "sha256": "55c4c1596ea325d34bd07e05b0e8c56c28c7b96aee1c9c07527efcaac15b77f5",
+      "file": "data/live_raw/station_generation_20261211_183650_55c4c159.xls",
       "sheets": [
         {
           "sheet": "OPM1_2",
           "rows": 1505,
           "columns": 18,
-          "csv": "data/live_extracts/station_generation/station_generation_20261209_145054_c95b1da1__sheet_1.csv",
+          "csv": "data/live_extracts/station_generation/station_generation_20261211_183650_55c4c159__sheet_1.csv",
           "status": "raw_extract_unmapped"
         }
       ]
     },
     {
-      "report": "generation_overview",
-      "status": "downloaded",
-      "source_url": "https://npp.gov.in/public-reports/cea/daily/dgr/07-12-2026/dgr1-2026-12-07.xls",
-      "downloaded_at_utc": "2026-12-09T09:20:49.551049+00:00",
-      "sha256": "98198c624793a7c31b3a15247879caf3dc8e3a6cd6ea3afaf185c27b107c3117",
-      "file": "data/live_raw/generation_overview_20261209_145056_98198c62.xls",
-      "sheets": [
-        {
-          "sheet": "DGRReport1JRXML",
-          "rows": 45,
-          "columns": 17,
-          "csv": "data/live_extracts/generation_overview/generation_overview_20261209_145056_98198c62__sheet_1.csv",
-          "status": "raw_extract_unmapped"
-        }
-      ],
-      "label_correction": "Originally archived under label 'hydro_outage' (portal report 07). Content inspection shows this workbook is the All India / Regionwise Power Generation Overview (Sub-Report-1), not an outage report."
-    },
-    {
       "report": "thermal_nuclear_outage",
       "status": "downloaded",
-      "source_url": "https://npp.gov.in/public-reports/cea/daily/dgr/07-12-2026/dgr10-2026-12-07.xls",
-      "downloaded_at_utc": "2026-12-09T09:20:49.551049+00:00",
-      "sha256": "277276301c1242702c7dd054e00b3cf5cad17aa8eb34ed67cc16add4342556d8",
-      "file": "data/live_raw/thermal_nuclear_outage_20261209_145056_27727630.xls",
+      "source_url": "https://npp.gov.in/public-reports/cea/daily/dgr/10-12-2026/dgr10-2026-12-10.xls",
+      "downloaded_at_utc": "2026-12-11T18:36:50.226881+00:00",
+      "sha256": "42c0ba225dcea92780023957f56ccee5ea0368ea8feb8e8e136046f1a5918260",
+      "file": "data/live_raw/thermal_nuclear_outage_20261211_183651_42c0ba22.xls",
       "sheets": [
         {
           "sheet": "dailyOutage_Report",
-          "rows": 162,
+          "rows": 160,
           "columns": 12,
-          "csv": "data/live_extracts/thermal_nuclear_outage/thermal_nuclear_outage_20261209_145056_27727630__sheet_1.csv",
+          "csv": "data/live_extracts/thermal_nuclear_outage/thermal_nuclear_outage_20261211_183651_42c0ba22__sheet_1.csv",
           "status": "raw_extract_unmapped"
         }
       ]
@@ -63,20 +45,20 @@
     {
       "report": "other_outage",
       "duplicate_of": "hydro_outage",
-      "url": "https://npp.gov.in/public-reports/cea/daily/dgr/07-12-2026/dgr1-2026-12-07.xls"
+      "url": "https://npp.gov.in/public-reports/cea/daily/dgr/10-12-2026/dgr1-2026-12-10.xls"
     }
   ],
   "errors": [
     {
-      "report": "hydro_outage",
-      "url": "https://npp.gov.in/public-reports/cea/daily/dgr/07-12-2026/dgr1-2026-12-07.xls",
-      "error": "Portal link resolves to the Power Generation Overview workbook (Sub-Report-1), not a hydro outage report. The real hydro outage workbook has not been obtained."
+      "report": "other_outage",
+      "url": "https://npp.gov.in/public-reports/cea/daily/dgr/10-12-2026/dgr1-2026-12-10.xls",
+      "error": "Duplicate report URL; already assigned to hydro_outage. Skipped to prevent mislabelled duplicate data."
     },
     {
-      "report": "other_outage",
-      "url": "https://npp.gov.in/public-reports/cea/daily/dgr/07-12-2026/dgr1-2026-12-07.xls",
-      "error": "Portal link resolves to the same overview workbook (identical SHA-256); the other-technology outage report has not been obtained."
+      "report": "hydro_outage",
+      "url": "https://npp.gov.in/public-reports/cea/daily/dgr/10-12-2026/dgr1-2026-12-10.xls",
+      "error": "No verified workbook signature is configured for report 'hydro_outage'. The hydro (07) and other-technology (10A) reports remain unavailable until a genuine workbook is inspected and its title signature is tested."
     }
   ],
-  "note": "The committed live extract CSVs are raw worksheet dumps, not normalized analytical fact tables. The processed station_level.csv and unit_level.csv are separately mapped from the 2026-12-07 station/unit generation workbook. The processed outage_events.csv is derived from station/unit rows selected for outage analysis, not the daily outage workbook; see docs/DATA_VALIDATION.md. The dgr1 workbook previously labelled hydro_outage is the Power Generation Overview (Sub-Report-1) and is now archived as generation_overview. The hydro outage (07) and other-technology outage (10A) reports are missing and are not fabricated."
+  "note": "CSV files are raw sheet extracts; source-specific header mapping and metric validation must be completed before treating them as analytical facts. Missing report links are reported separately and do not stop available reports from downloading."
 }
